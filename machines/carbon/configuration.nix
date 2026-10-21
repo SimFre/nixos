@@ -55,5 +55,8 @@
     tigervnc
   ];
 
+  services.tailscale = {
+    enable = true;
+  };
 
 }
