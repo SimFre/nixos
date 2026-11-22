@@ -7,6 +7,9 @@
       discord
       owncloud-client
       libgnome-keyring # req for oC client
+      opencloud-desktop
+      opencloud-desktop-shell-integration-resources
+      opencloud-desktop-shell-integration-dolphin
       spotify
       ghostty
       kitty
