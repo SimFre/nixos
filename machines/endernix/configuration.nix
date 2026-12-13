@@ -1,14 +1,24 @@
 #{ config, lib, pkgs ? import <nixpkgs-unstable> {}, ... }:
-{ config, lib, pkgs, ... }:
-{
+{ config, libs, pkgs, ... }:                                                                                                                                                        
+
+#let                                                                                                                                                                           
+#  # Define the unstable channel                                                                                                                                               
+#  unstableTarball = fetchTarball "https://github.com/NixOS/nixpkgs/archive/nixos-unstable.tar.gz";                                                                            
+#  # Import it                                                                                                                                                                 
+#  unstable = import unstableTarball { config = config.nixpkgs.config; };                                                                                                      
+#in                                                                                                                                                                            
+{                                                                                                                                                                             
   imports =
     [ 
       ./hardware-configuration.nix
       ../../common/common.nix
       ../../common/desktop.nix
-      ../../common/plasma6.nix
-      ./plymouth.nix
+      #../../common/plasma6.nix
+      ../../common/cosmic.nix
+      #./plymouth.nix
       ./klipper.nix
+      ./timelapse.nix
+      ./claude-remote.nix
     ];
 
   boot = {
@@ -54,7 +64,11 @@
     # prusa-slicer
     # cura-appimage
     orca-slicer
+    claude-code
   ];
+  #environment.systemPackages = with unstable; [
+  #  orca-slicer
+  #];
 
   #services.octoprint = {
   #  enable = true;
@@ -71,5 +85,6 @@
   #services.fprintd.tod.enable = true;
   #services.fprintd.tod.driver = pkgs.libfprint-2-tod1-vfs0090;
   # driver is broken
-
+  
+  nixpkgs.config.allowUnfree = true;
 }

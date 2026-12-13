@@ -4,6 +4,7 @@
     systemPackages = with pkgs; [
       firefox
       brave
+      chromium
       discord
       owncloud-client
       libgnome-keyring # req for oC client
@@ -14,7 +15,7 @@
       ghostty
       kitty
       keepassxc
-      libreoffice-fresh
+      libreoffice-stable
       vscode.fhs
       nixfmt
 
